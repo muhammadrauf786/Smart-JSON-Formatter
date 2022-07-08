@@ -1,4 +1,4 @@
-# Day 094 - Smart JSON Formatter
+# Smart JSON Formatter
 
 A next-generation JSON formatter that not only indents your JSON but acts as an error boundary to "heal" syntax errors automatically using Artificial Intelligence.
 

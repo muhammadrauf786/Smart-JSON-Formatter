@@ -1,6 +1,6 @@
 # Product Requirements Document (PRD)
 
-**Project Title:** Day 094 - Smart JSON Formatter
+**Project Title:** Smart JSON Formatter
 **Category:** Vanilla JS & Node.js - AI Frontend/Backend Utilities
 **Target Audience:** Backend Developers, API Engineers.
 
@@ -19,8 +19,8 @@ A standard JSON formatter just adds indents. The "Smart JSON Formatter" takes an
 
 ### 3.1 Required Directory Structure
 ```text
-Day_094_Smart_JSON_Formatter/
-├── Day_094_Smart_JSON_Formatter_PRD.md
+Smart_JSON_Formatter/
+├── Smart_JSON_Formatter_PRD.md
 ├── README.md
 ├── package.json
 ├── .gitignore
