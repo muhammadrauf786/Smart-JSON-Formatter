@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart JSON Formatter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>{ } Smart JSON</h1>
+      <p>Format, syntax-heal, and auto-mock your broken JSON strings.</p>
+    </header>
+
+    <main class="main-layout">
+      <!-- Left Panel: Input -->
+      <section class="panel input-panel">
+        <div class="panel-header">
+          <h2>Raw JSON Input</h2>
+          <div class="controls">
+            <label class="checkbox-label">
+              <input type="checkbox" id="mockDataCheckbox">
+              Mock Empty Data
+            </label>
+            <button id="formatBtn" class="primary-btn">
+              <span class="btn-text">Format & Heal</span>
+              <span class="loader hidden"></span>
+            </button>
+          </div>
+        </div>
+        <textarea id="rawJsonInput" placeholder="Paste your messy or broken JSON here...
+e.g. { name: 'John', age: 30, } (trailing comma & missing quotes)"></textarea>
+      </section>
+
+      <!-- Right Panel: Tree View -->
+      <section class="panel output-panel">
+        <div class="panel-header">
+          <h2>Tree View <span id="statusBadge" class="badge hidden"></span></h2>
+          <button id="copyBtn" class="secondary-btn" disabled>Copy JSON</button>
+        </div>
+        <div class="tree-container" id="treeContainer">
+          <div class="placeholder-text">Valid JSON tree will appear here...</div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden">Copied to clipboard!</div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
