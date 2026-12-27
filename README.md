@@ -1,27 +1,53 @@
-# Smart JSON Formatter
+# Smart JSON Formatter: JSON Tree Viewer With Syntax Healing Sketch
 
-A next-generation JSON formatter that not only indents your JSON but acts as an error boundary to "heal" syntax errors automatically using Artificial Intelligence.
+A dual pane JSON tool sketch: paste a payload, read a collapsible escaped tree with a VALID, HEALED or MOCKED badge, with a model fallback for broken syntax and optional mock filling.
 
-## Features
-- **Syntax Healing:** Automatically fixes trailing commas, unquoted keys, missing brackets, and more. If `JSON.parse` fails, the LLM fallback takes over.
-- **Mock Data Generation:** Check the box and the AI will auto-fill any empty fields, empty arrays, or `null` values with realistic mock data based on the field name.
-- **Interactive Tree View:** Clean, syntax-highlighted, collapsible DOM tree generated purely in Vanilla JS.
-- **XSS Secure:** Strict HTML escaping prevents malicious script injection from rogue JSON values.
+Write-up with honest limits: https://muhammadrauf.com/smart-json-formatter-json-validator/
 
-## Setup
-1. Clone this repository.
-2. Run `npm install` to install dependencies.
-3. Create a `.env` file and add your `OPENAI_API_KEY`:
-   ```
-   OPENAI_API_KEY=your_sk_key_here
-   ```
-4. Run `npm start` to launch the server on port 3000.
-5. Open your browser to `http://localhost:3000`.
+## Honest scope
+
+- Valid JSON with mock mode off takes a fast server parse path and never calls a model. Keys, values and error messages are escaped before tree rendering, and the badge separates valid, healed and mocked results.
+- Healing is an unverified model rewrite. There is no diff, repair list, original error location, or check that existing values survived. The instruction not to alter values is a prompt request, not code validation, and ambiguous truncation heals with the same confident badge.
+- Mock mode skips the fast path even for valid JSON with nothing empty, so every request is billed. The mock instruction does not protect existing values, invented fields are not marked in the tree, and copy mixes real and fabricated data with only a badge as warning.
+- Healing and mocking force an object response, so broken top level arrays and scalars cannot keep their shape. A valid null result enables the copy button but the handler refuses to copy null.
+- Every paste is uploaded to the server, including valid JSON the browser could parse locally, and broken or mocked text goes to a third party model with no privacy notice, secret warning or redaction. The route is unauthenticated with no rate limit, quota, timeout or cost ceiling, and input type is unchecked.
+- Duplicate keys collapse, large integers can lose precision, and number spellings normalise without notice. No indent choices, minify, sort keys, download, upload, tree search, expand all or node path copy. Recursive tree rendering has no node cap or depth guard for huge payloads. Toggles are spans, textarea unlabelled, badge and toast unannounced, copy toast unconfirmed, empty input silent.
+
+## Installation
+
+```bash
+git clone https://github.com/muhammadrauf786/Smart-JSON-Formatter.git
+cd Smart-JSON-Formatter
+npm install
+# Create a .env file with OPENAI_API_KEY, then:
+npm start
+```
+
+## Usage
+
+Paste disposable JSON, format, and read every healed or mocked value before copying. Do not paste secrets, tokens or customer records, and do not expose the endpoint publicly until deterministic repair, diff display, value checks, privacy notice and rate limits exist.
 
 ## Testing
-Run `npm test` to execute the Jest test suite, verifying the fast-path parser works without invoking the LLM API unnecessarily.
 
----
+Syntax checks passed on all three JavaScript files on 28 December 2026. The existing Jest and Supertest suite covers missing input, the valid fast path and static file serving, but was not run in this check because dependencies are not installed. No server, browser or model was run. This README is based on a static trace of the committed source.
 
-### White-Hat Educational Disclaimer
-*This project is built for educational and productivity purposes as part of a 365-day AI project challenge. It demonstrates secure data handling and LLM fallbacks for developer utilities.*
+## Build order
+
+1. Deterministic local repair first, with locations.
+2. Show a diff and repair list always.
+3. Verify values survive healing unchanged.
+4. Mark every mocked field in place.
+5. Support arrays and scalars in healing.
+6. Parse valid JSON in the browser only.
+7. Privacy notice and secret warning.
+8. Rate limit, quota, timeout, type checks.
+9. Indent, minify, sort, download, search.
+10. Keyboard toggles, labels, confirmed copy.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Treat healed and mocked output as untrusted until checked.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
